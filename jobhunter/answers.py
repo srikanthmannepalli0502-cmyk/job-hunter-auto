@@ -90,7 +90,9 @@ def found_via(source: str, company: str) -> dict:
     """Where Job Hunter found a job, for "How did you hear about us?"."""
     if source in JOB_BOARD_SOURCES:
         return {"kind": "company_site", "name": (company_names(company) or [company])[0]}
-    names = {"hackernews": "Hacker News", "remotive": "Remotive", "adzuna": "Adzuna"}
+    names = {"hackernews": "Hacker News", "remotive": "Remotive", "adzuna": "Adzuna",
+             "himalayas": "Himalayas", "jobicy": "Jobicy", "remoteok": "Remote OK",
+             "weworkremotely": "We Work Remotely"}
     return {"kind": "job_board", "name": names.get(source, source.title())}
 
 

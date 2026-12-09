@@ -36,7 +36,7 @@ class AdzunaSource(JobSource):
         params = {
             "app_id": self.app_id,
             "app_key": self.app_key,
-            "what": query,
+            "what": f"{query} remote" if search.remote_only else query,
             "results_per_page": min(search.max_results, 50),
             "max_days_old": search.max_days_old,
             "sort_by": "date",

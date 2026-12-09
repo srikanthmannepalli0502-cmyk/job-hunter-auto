@@ -37,7 +37,8 @@ class SearchConfig:
     country: str = "us"
     max_results: int = 25
     max_days_old: int = 14
-    include_remote: bool = True
+    include_remote: bool = True   # also read the remote-only boards (Remotive, Himalayas, Jobicy, ...)
+    remote_only: bool = False     # keep only fully remote jobs, from every source
     exclude_keywords: list[str] = field(default_factory=list)
     min_score: float = 0  # jobs scoring below this are not stored
     # Which kinds of positions to keep: full_time, part_time, intern, contract.

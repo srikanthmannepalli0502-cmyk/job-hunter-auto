@@ -20,7 +20,8 @@ location = "New York, NY"     # empty string = anywhere in the country
 country = "us"                # Adzuna country code
 max_results = 25
 max_days_old = 14
-include_remote = true         # also search Remotive's remote jobs
+include_remote = true         # also search the remote boards (Remotive, Himalayas, Jobicy, Remote OK, We Work Remotely)
+remote_only = false           # true = keep only fully remote jobs, from every source
 exclude_keywords = ["senior", "lead", "director", "principal"]
 min_score = 40                # skip jobs that score below this (0-100)
 # Kinds of positions to keep: full_time, part_time, intern, contract

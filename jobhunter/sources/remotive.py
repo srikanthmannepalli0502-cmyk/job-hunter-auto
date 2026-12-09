@@ -4,7 +4,7 @@ from datetime import datetime
 
 from jobhunter.config import SearchConfig
 from jobhunter.models import JobListing
-from jobhunter.sources.base import JobSource
+from jobhunter.sources.base import JobSource, us_eligible
 
 API_URL = "https://remotive.com/api/remote-jobs"
 
@@ -32,7 +32,11 @@ class RemotiveSource(JobSource):
         for query in search.all_queries:
             resp = self.client.get(API_URL, params={"search": query, "limit": search.max_results})
             resp.raise_for_status()
-            jobs.extend(self._parse(item) for item in resp.json().get("jobs", []))
+            for item in resp.json().get("jobs", []):
+                # Remotive lists jobs for every country; in a US search keep the ones open to the US.
+                if search.country.lower() == "us" and not us_eligible(item.get("candidate_required_location")):
+                    continue
+                jobs.append(self._parse(item))
         self.logger.info(f"Remotive: {len(jobs)} jobs for {len(search.all_queries)} queries")
         return jobs
 

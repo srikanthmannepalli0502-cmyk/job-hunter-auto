@@ -57,3 +57,27 @@ def classify_job_type(title: str, *hints: str) -> str:
 def is_excluded(job: JobListing, exclude_keywords: list[str]) -> bool:
     title = job.title.lower()
     return any(word.lower() in title for word in exclude_keywords)
+
+
+_US_OK = re.compile(
+    r"\b(?:usa?|u\.s\.?a?\.?|united states|north america|americas|worldwide|anywhere|global)\b", re.I)
+
+
+def us_eligible(where: str | list[str] | None) -> bool:
+    """True when a remote posting's location restriction lets someone in the US apply
+    (US, North America, the Americas, worldwide, or no restriction at all)."""
+    text = " ".join(where) if isinstance(where, list) else (where or "")
+    return not text.strip() or bool(_US_OK.search(text))
+
+
+_REMOTE = re.compile(r"\bremote\b|work from home|\bwfh\b|\banywhere\b|\bdistributed\b|\btelecommut", re.I)
+_HYBRID = re.compile(r"\bhybrid\b|\bon-?site\b|\bin[- ]office\b", re.I)
+
+
+def is_remote(job: JobListing) -> bool:
+    """Fully remote, judged from the location and title ('Remote - US', 'United States (Remote)',
+    'Data Engineer (Remote)'); 'Hybrid' or 'On-site' in the location means it isn't."""
+    where = job.location or ""
+    if _HYBRID.search(where):
+        return False
+    return bool(_REMOTE.search(where) or _REMOTE.search(job.title or ""))

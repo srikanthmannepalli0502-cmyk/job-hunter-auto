@@ -14,7 +14,7 @@ the application yourself. It never logs in to job boards, scrapes them, or appli
 ```mermaid
 flowchart LR
     B[Company boards<br/>Greenhouse, Lever, Ashby] --> F[Fetch + dedupe]
-    R[Remotive API] --> F
+    R[Remote boards<br/>Remotive, Himalayas, Jobicy,<br/>Remote OK, We Work Remotely] --> F
     A[Adzuna API<br/>optional] --> F
     F --> S[Fit score 0-100<br/>skills, title, location]
     S --> H[H-1B sponsor score<br/>DOL + USCIS data]
@@ -27,7 +27,7 @@ flowchart LR
 
 | Stage | What it does |
 |---|---|
-| **Fetch** | Reads your target companies' own Greenhouse, Lever and Ashby boards, plus [Remotive](https://remotive.com/) (remote jobs) and, if you have keys, [Adzuna](https://developer.adzuna.com/). Removes duplicates of the same title + company across sources and across runs. |
+| **Fetch** | Reads your target companies' own Greenhouse, Lever and Ashby boards, plus the remote-only boards [Remotive](https://remotive.com/), [Himalayas](https://himalayas.app/), [Jobicy](https://jobicy.com/), [Remote OK](https://remoteok.com/) and [We Work Remotely](https://weworkremotely.com/) (US searches keep only postings open to US-based people) and, if you have keys, [Adzuna](https://developer.adzuna.com/). With `remote_only = true` only fully remote jobs are kept from every source. Removes duplicates of the same title + company across sources and across runs. |
 | **Score** | 0–100 per job: keyword match with your weighted skills (50), title match with your target roles (30), preferred location (20). Jobs below `min_score` are skipped. |
 | **Tailor** | Sends your base resume and the job description to Llama 3.3 70B with rules: match keywords and reorder, but **never invent** experience; keep every item in your `must_keep` list. |
 | **Fit to one page** | Renders the PDF and measures how full the page is. If it overflows, it removes one wrapped line at a time from the bullet that loses the fewest words. If it's under 85% full, it asks the LLM for more detail. |
@@ -129,7 +129,7 @@ pip install -r requirements.txt
    - `GROQ_API_KEY`: free at https://console.groq.com/keys
    - `ADZUNA_APP_ID` / `ADZUNA_APP_KEY` (optional): https://developer.adzuna.com/. New accounts get
      25 test calls; regular use is a paid plan. Without keys, Adzuna is skipped.
-     (Remotive needs no key.)
+     (The remote boards need no key.)
 2. **Profile:** copy `profile.example.toml` to `profile.toml` and set your search, skill weights,
    target titles and `must_keep` items (project and certification names).
 3. **Resume:** put your base resume at `resumes/base_resume.pdf` (or `.docx`).
@@ -348,6 +348,7 @@ jobhunter/
 │   ├── base.py         # JobSource interface, dedupe, exclusions
 │   ├── adzuna.py       # Adzuna API
 │   ├── boards.py       # Greenhouse, Lever, Ashby, Workday, Oracle, SmartRecruiters, Amazon + discovery
+│   ├── remote_boards.py  # Himalayas, Jobicy, Remote OK, We Work Remotely (remote-only boards)
 │   └── remotive.py     # Remotive API
 └── resume/
     ├── parser.py       # read PDF/DOCX/TXT resumes
@@ -379,8 +380,9 @@ node --test "extension/test/*.test.js"
 
 ## Responsible use
 
-- Job data comes only from official APIs, used within their terms. Remotive asks API users to
-  link back to postings and credit Remotive as the source; please do.
+- Job data comes only from official APIs and feeds, used within their terms. Remotive, Himalayas,
+  Jobicy and Remote OK ask API users to link back to the original posting and credit the board by
+  name (Remote OK: not its logo); every job keeps its board and original URL, and you apply there.
 - No automated logins or auto-submission. Applying stays a human decision. Career boards are
   read through their public job APIs, slowly.
 - LLM providers limit requests; tailoring retries on rate limits.

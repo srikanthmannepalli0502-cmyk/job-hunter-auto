@@ -16,7 +16,8 @@ from jobhunter.liveness import closed_phrase
 from jobhunter.scoring import rank_jobs
 from jobhunter.sources import AdzunaSource, RemotiveSource, dedupe
 from jobhunter.sources.hackernews import HackerNewsSource
-from jobhunter.sources.base import is_excluded
+from jobhunter.sources.base import is_excluded, is_remote
+from jobhunter.sources.remote_boards import REMOTE_BOARD_NAMES, REMOTE_BOARDS
 from jobhunter.sources.boards import CompanyBoardsSource, load_boards
 from jobhunter.sponsors import SponsorDB, apply_sponsorship
 from jobhunter.models import JobListing
@@ -61,6 +62,7 @@ def gather(profile: Profile) -> Gathered:
     """Read every source, filter and score. Runs anywhere (your PC or GitHub Actions)."""
     jobs, problems = [], []
     sources = [AdzunaSource(), RemotiveSource(), HackerNewsSource(profile.scoring.preferred_titles)]
+    sources += [board(profile.scoring.preferred_titles) for board in REMOTE_BOARDS]
     boards = load_boards(profile.boards.file) if profile.boards.enabled else []
     if boards:
         sources.append(CompanyBoardsSource(boards, profile.scoring.preferred_titles))
@@ -73,7 +75,8 @@ def gather(profile: Profile) -> Gathered:
         problems.extend(getattr(source, "failures", []))
 
     jobs = [j for j in dedupe(jobs) if not is_excluded(j, profile.search.exclude_keywords)
-            and j.job_type in profile.search.job_types]
+            and j.job_type in profile.search.job_types
+            and (not profile.search.remote_only or is_remote(j))]
     ranked = rank_jobs(jobs, profile.scoring)
     relevant = [j for j in ranked if j.match_score >= profile.search.min_score]
     relevant = apply_sponsorship(relevant, SponsorDB.load(profile.sponsorship.data_file), profile.sponsorship)
@@ -96,7 +99,7 @@ def store(tracker: Tracker, gathered: Gathered) -> RunSummary:
     return summary
 
 
-PAGE_CHECK_SOURCES = ("hackernews", "remotive", "adzuna")
+PAGE_CHECK_SOURCES = ("hackernews", "remotive", "adzuna", *REMOTE_BOARD_NAMES)
 
 
 def check_shortlist(tracker: Tracker, delay: float = 1.0) -> list[tuple[Job, str, str]]:
