@@ -190,7 +190,7 @@ JOB DESCRIPTION:
 
 
 SUMMARY_PROMPT = """Write the SUMMARY of this candidate's resume for the job below: 3-4 sentences, {low}-{high}
-characters, written without pronouns (no "I", "he", "she"; start like "Data professional with 3
+characters, written without pronouns (no "I", "he", "she"; start like "AI engineer with 4+
 years..."). Keep every result with the work that produced it (a time saved by automation stays with
 the automation, not the dashboards). Use only facts,
 numbers and skills from the RESUME; name "{role}" as the target role. An industry or business area

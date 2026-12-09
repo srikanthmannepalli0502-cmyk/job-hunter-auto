@@ -13,9 +13,9 @@ must_keep = [
 ]
 
 [search]
-query = "data analyst"
+query = "ai engineer"
 # Or run several searches per run (overrides query):
-# queries = ["data analyst", "data scientist", "machine learning engineer", "ai engineer"]
+# queries = ["ai engineer", "machine learning engineer", "generative ai engineer", "llm engineer"]
 location = "New York, NY"     # empty string = anywhere in the country
 country = "us"                # Adzuna country code
 max_results = 25
@@ -29,27 +29,32 @@ job_types = ["full_time", "part_time", "intern", "contract"]
 [scoring]
 # Earlier titles score higher.
 preferred_titles = [
-  "data analyst",
-  "analytics engineer",
-  "business intelligence",
-  "data engineer",
-  "business analyst",
+  "ai engineer",
+  "generative ai",
+  "llm",
+  "machine learning engineer",
+  "ml engineer",
+  "machine learning",
 ]
 
 [scoring.keywords]
-# keyword = weight; matched against the title + description
-sql = 5
+# keyword = weight; plain substring match on the title + description, so keep terms
+# distinctive ("rag" alone would also match "storage").
 python = 5
-tableau = 4
-"power bi" = 4
-excel = 3
-etl = 4
-snowflake = 4
-dbt = 3
-"data warehouse" = 3
-dashboard = 3
-azure = 2
-aws = 2
+llm = 5
+"generative ai" = 5
+"retrieval" = 4
+langchain = 3
+langgraph = 3
+agentic = 3
+"prompt engineering" = 3
+embedding = 3
+"machine learning" = 4
+pytorch = 3
+mlops = 3
+azure = 3
+aws = 3
+sql = 2
 
 [scoring.locations]
 # location substring = points (doubled, capped at 20)

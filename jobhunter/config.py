@@ -31,7 +31,7 @@ class Settings:
 
 @dataclass
 class SearchConfig:
-    query: str = "data analyst"
+    query: str = "ai engineer"
     queries: list[str] = field(default_factory=list)  # several searches per run; overrides query
     location: str = ""
     country: str = "us"

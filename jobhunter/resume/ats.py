@@ -32,7 +32,19 @@ TERMS: list[tuple[str, str]] = [(name, pattern) for name, pattern in [
     ("root cause analysis", r"root[- ]cause"), ("reconciliation", r"reconcil\w+"),
     ("statistics", r"statistic\w*"), ("A/B testing", r"a/b test\w*"), ("machine learning", r"machine learning|\bml\b"),
     ("deep learning", r"deep learning"), ("NLP", r"nlp|natural language"), ("LLMs", r"llms?|large language models?"),
-    ("generative AI", r"generative ai|genai"), ("scikit-learn", r"scikit-learn|sklearn"),
+    ("generative AI", r"generative ai|genai"), ("RAG", r"rag|retrieval[- ]augmented generation"),
+    # "agents" alone is too broad ("1,400 bank agents"), so only AI-agent wordings count.
+    ("AI agents", r"(?:ai|llm|multi)[- ]agents?|agentic|agent frameworks?"), ("LangChain", r"langchain"),
+    ("LangGraph", r"langgraph"), ("LlamaIndex", r"llama ?index"), ("Semantic Kernel", r"semantic kernel"),
+    ("MCP", r"mcp|model context protocol"), ("prompt engineering", r"prompt engineering|prompt design"),
+    ("tool calling", r"tool[- ]calling|function[- ]calling"), ("embeddings", r"embeddings?"),
+    ("vector databases", r"vector (?:databases?|db|stores?|search)"), ("hybrid search", r"hybrid search|re-?ranking"),
+    ("FAISS", r"faiss"), ("Pinecone", r"pinecone"), ("pgvector", r"pgvector"), ("fine-tuning", r"fine[- ]tun\w*|lora"),
+    ("LLM evaluation", r"llm[- ]evals?|evals|ragas|llm-as-(?:a-)?judge"), ("guardrails", r"guardrails?"),
+    ("OpenAI", r"openai"), ("Amazon Bedrock", r"bedrock"), ("Hugging Face", r"hugging ?face"),
+    ("transformers", r"transformers?"), ("MLOps", r"mlops|llmops"), ("MLflow", r"mlflow"),
+    ("model deployment", r"model (?:deployment|serving)|inference"), ("vLLM", r"vllm"), ("FastAPI", r"fastapi"),
+    ("XGBoost", r"xgboost"), ("spaCy", r"spacy"), ("scikit-learn", r"scikit-learn|sklearn"),
     ("TensorFlow", r"tensorflow"), ("PyTorch", r"pytorch"), ("pandas", r"pandas"), ("NumPy", r"numpy"),
     ("forecasting", r"forecast\w*"), ("predictive modeling", r"predictive model\w*"), ("regression", r"regression"),
     ("Terraform", r"terraform"), ("CI/CD", r"ci/cd|github actions|continuous integration"), ("Docker", r"docker"),
@@ -65,6 +77,8 @@ ALIASES = {
     "power bi": ["powerbi"], "amazon web services": ["aws"], "google cloud platform": ["gcp"],
     "continuous integration": ["ci/cd", "github actions"], "a/b testing": ["a/b test"],
     "key performance indicator": ["kpi"], "exploratory data analysis": ["eda"],
+    "retrieval augmented generation": ["rag"], "model context protocol": ["mcp"],
+    "generative artificial intelligence": ["generative ai", "genai"], "function calling": ["tool calling"],
 }
 
 
