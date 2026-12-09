@@ -117,6 +117,10 @@ def work_history(resume_text: str) -> dict:
             continue
         company, dates = m.group(1).strip(), m.group(3)
         title, _, location = (x.strip() for x in m.group(2).partition("|"))
+        # 'Company | Title (Location)  Dates' also: "AI Engineer (Remote, Mountain View, CA)"
+        inside = re.match(r"(.+?)\s*\(([^()]+)\)\s*$", title)
+        if not location and inside:
+            title, location = inside.group(1).strip(), inside.group(2).strip()
         start, _, end = dates.partition("-")
         current = "present" in end.lower()
         jobs.append({"title": title, "company": company.replace(", TCS", "").strip(), "location": location,
@@ -168,7 +172,8 @@ def education(resume_text: str) -> list[dict]:
             continue
         school = re.match(r"(.+?)\s{2,}(.+)$", line)
         if school:
-            out.append({"school": school.group(1).strip(), "end": school.group(2).strip(),
+            # 'Jan 2025 - Dec 2026': the end of the range is the graduation date
+            out.append({"school": school.group(1).strip(), "end": re.split(r"\s+[-–—]\s+", school.group(2).strip())[-1],
                         "degree": "", "major": "", "gpa": ""})
     return out
 
