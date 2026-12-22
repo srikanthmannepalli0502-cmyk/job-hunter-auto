@@ -185,7 +185,7 @@ pip install -r requirements.txt
    extension opens Gmail (signed in in this Chrome as the saved login's address) in a background
    tab, searches for a recent email from that site, reads only that email, and opens its link (only
    a link to that same site) or types its code. It looks again each minute for up to 10 minutes,
-   then asks you. Other mail is never read; only Gmail addresses are supported. Turn auto-opening
+   then asks you. Other mail is never read; only Gmail and Google Workspace addresses are supported. Turn auto-opening
    off in the extension settings. Keep Chrome open; the tabs fill in the background.
 
    **Job-site login:** one email and password for every job site, entered in the extension

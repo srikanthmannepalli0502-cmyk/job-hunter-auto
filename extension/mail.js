@@ -4,7 +4,7 @@
 // application's tab) or its code (typed into the site's code box). The link must point to the
 // same site. Nothing else in your mail is read, and the Gmail tab is closed again.
 
-const GMAIL = /@(gmail|googlemail)\.com$/i;
+// Any address whose mailbox Gmail opens: gmail.com, or a Google Workspace domain (e.g. jobsmymail.com).
 // Sites whose emails come from another domain than their pages.
 const MAIL_FROM = [[/(^|\.)(myworkdayjobs|myworkdaysite|workday)\.com$/i, ["myworkday.com", "workday.com", "myworkdayjobs.com"]],
                    [/(^|\.)amazon\.jobs$/i, ["amazon.jobs", "amazon.com"]]];
@@ -26,9 +26,9 @@ function mailDomains(hosts) {
 }
 
 // {link} or {code} from the site's email sent after `since`, {none: true} if it hasn't come yet,
-// or {error} when the mailbox can't be read (not Gmail, or not signed in to it in this Chrome).
+// or {error} when the mailbox can't be read (not a Gmail or Google Workspace mailbox signed in to this Chrome).
 async function fromMail({ email, kind, since, hosts }) {
-  if (!GMAIL.test(email || "")) return { error: "the saved login isn't a Gmail address, so Job Hunter can't read its confirmation email" };
+  if (!/@/.test(email || "")) return { error: "no saved login email" };
   const domains = mailDomains(hosts);
   const words = kind === "code" ? "code" : "(verify OR verification OR confirm OR activate OR validate)";
   const query = `newer_than:1d ${words} {${domains.map((d) => `from:${d}`).join(" ")}}`;
